@@ -17,7 +17,7 @@ use generator::{generate_passphrase, generate_pin, generate_random};
 use validator::{calculate_entropy, check_common_patterns, validate_strength};
 
 // ============================================================================
-// CLI DEFINITION: fill in the argument fields marked with todo comments
+// CLI DEFINITION: complete as supplied; do not change these structs
 // ============================================================================
 
 /// A password generator CLI.
@@ -74,25 +74,27 @@ fn main() {
 
     match cli.command {
         Commands::Random { length, symbols } => {
-            // TODO: call generate_random(length, symbols) and print the result
-            // Bonus: also print the entropy using calculate_entropy()
-            todo!("Handle the `random` subcommand")
+            let password = generate_random(length, symbols);
+            println!("Generated password: {}", password);
+            println!("Entropy: {:.2} bits", calculate_entropy(&password));
         }
 
         Commands::Passphrase { words, separator } => {
-            // TODO: call generate_passphrase(words, separator) and print the result
-            todo!("Handle the `passphrase` subcommand")
+            let passphrase = generate_passphrase(words, separator);
+            println!("Generated passphrase: {}", passphrase);
         }
 
         Commands::Pin { length } => {
-            // TODO: call generate_pin(length) and print the result
-            todo!("Handle the `pin` subcommand")
+            let pin = generate_pin(length);
+            println!("Generated PIN: {}", pin);
         }
 
         Commands::Validate { password } => {
-            // TODO: call validate_strength(&password) and check_common_patterns(&password)
-            // Print the strength and warn if a common pattern is detected
-            todo!("Handle the `validate` subcommand")
+            println!("Password strength: {}", validate_strength(&password));
+            println!("Entropy: {:.2} bits", calculate_entropy(&password));
+            if check_common_patterns(&password) {
+                println!("Warning: this password matches a common weak pattern.");
+            }
         }
     }
 }
